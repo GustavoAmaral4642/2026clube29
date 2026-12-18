@@ -1,0 +1,46 @@
+
+@import "tailwindcss";
+
+/* Animacao de entrada igual ao site original */
+
+.js .js-scroll {
+    opacity: 0;
+    transform: translate3d(-30px, 0, 0);
+    transition: opacity 1000ms, transform 1000ms;
+}
+
+.js .js-scroll.ativo {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Respeita a preferencia por menos animacoes */
+
+@media (prefers-reduced-motion: reduce) {
+    .js .js-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* Animacao de entrada do Clube 29 */
+
+[data-anime] {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0);
+    transition: opacity 800ms, transform 800ms;
+}
+
+[data-anime].anime {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    [data-anime] {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
